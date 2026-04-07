@@ -116,7 +116,7 @@ def depth_contour_noise(
 
     mask = (
         F.max_pool2d(
-            torch.abs(F.conv2d(data, contour_detection_kernel, padding=1)).max(dim=1, keepdim=True)[0],
+            torch.abs(F.conv2d(F.pad(data, (1, 1, 1, 1), mode="replicate"), contour_detection_kernel, padding=1)).max(dim=1, keepdim=True)[0],
             kernel_size=cfg.maxpool_kernel_size,
             stride=1,
             padding=int(cfg.maxpool_kernel_size / 2),
